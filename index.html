@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Buku Tahunan Jejak Pengabdian PKS Sumbar - Setahun Melayani 2025. Baca online seperti membuka buku.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jejak Pengabdian PKS Sumbar - Setahun Melayani 2025">
+<meta property="og:description" content="Baca Buku Tahunan DPW PKS Sumatera Barat secara online.">
+<meta property="og:url" content="https://aidil1803rh-wq.github.io/BUKUTAHUNAN-TV/">
+<meta property="og:image" content="https://aidil1803rh-wq.github.io/BUKUTAHUNAN/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aidil1803rh-wq.github.io/BUKUTAHUNAN/og-image.jpg">
+<title>Jejak Pengabdian PKS Sumbar 2025 - Buku Tahunan</title>
+<style>
+  :root { --o:#fe5000; --bg:#1b1b1f; --fg:#fff; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--fg); font-family:system-ui,Segoe UI,Roboto,sans-serif; overflow:hidden; }
+  body { display:flex; flex-direction:column; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 14px; background:#111; border-bottom:3px solid var(--o); }
+  header h1 { font-size:14px; margin:0; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  header h1 span { color:var(--o); }
+  #stage { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; padding:8px; }
+  #book { margin:0 auto; transition:transform .5s; }
+  .page { background:#fff; }
+  .page img { width:100%; height:100%; display:block; object-fit:cover; pointer-events:none; user-select:none; }
+  footer { display:flex; align-items:center; justify-content:center; gap:8px; padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px)); background:#111; flex-wrap:wrap; }
+  button { background:#2a2a30; color:var(--fg); border:1px solid #3a3a42; border-radius:8px; padding:8px 12px; font-size:14px; cursor:pointer; }
+  button:hover { background:var(--o); border-color:var(--o); }
+  input[type=number] { width:64px; padding:8px; border-radius:8px; border:1px solid #3a3a42; background:#2a2a30; color:var(--fg); font-size:14px; text-align:center; }
+  #info { font-size:13px; opacity:.85; min-width:90px; text-align:center; }
+  #loading { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:var(--bg); z-index:9; font-size:15px; }
+  #detik { width:56px; }
+  label { font-size:13px; display:flex; align-items:center; gap:6px; }
+  #play { min-width:96px; }
+  body.penuh header { display:none; }
+  body.penuh #stage { padding:0; }
+  body.penuh footer { position:fixed; left:0; right:0; bottom:0; z-index:8; background:rgba(17,17,17,.88); transition:opacity .3s; }
+  body.penuh.sepi footer { opacity:0; pointer-events:none; }
+  body.penuh.sepi { cursor:none; }
+  @media (orientation:landscape) {
+    body.penuh { background:#000; }
+    body.penuh #stage { --t:min(100vh, 37.5vw); position:fixed; height:var(--t); width:calc(var(--t) * 16 / 6); left:50%; top:50%; transform:translate(-50%,-50%); background:var(--bg); overflow:hidden; }
+    body.penuh #stage::before, body.penuh #stage::after { position:absolute; top:50%; transform:translateY(-50%); width:21%; text-align:center; font-weight:700; font-size:calc(var(--t) * .07); line-height:1.25; }
+    body.penuh #stage::before { content:"Jejak Pengabdian PKS Sumbar"; left:1%; }
+    body.penuh #stage::after { content:"Setahun Melayani 2025"; right:1%; color:var(--o); }
+  }
+  @media (max-width:520px){ header h1{font-size:12px} button{padding:8px 10px} }
+</style>
+</head>
+<body>
+<div id="loading">Memuat buku...</div>
+<header>
+  <h1><span>PKS Sumbar</span> · Jejak Pengabdian 2025</h1>
+  <button id="fs" title="Layar penuh">⛶</button>
+</header>
+<div id="stage"><div id="book"></div></div>
+<footer>
+  <button id="play">⏸ Jeda</button>
+  <label><input id="detik" type="number" min="2" max="120" value="5"> detik</label>
+  <button id="first">⏮</button>
+  <button id="prev">◀</button>
+  <span id="info">1 / 118</span>
+  <button id="next">▶</button>
+  <button id="last">⏭</button>
+  <input id="goto" type="number" min="1" max="118" placeholder="hal">
+  <button id="go">Ke</button>
+  <button id="fs2" title="Layar penuh (F)">⛶</button>
+</footer>
+
+<script src="https://aidil1803rh-wq.github.io/BUKUTAHUNAN/page-flip.browser.js"></script>
+<script>
+(function () {
+  var TOTAL = 118;
+  var book = document.getElementById('book');
+  var pages = [];
+  for (var i = 1; i <= TOTAL; i++) {
+    var d = document.createElement('div');
+    d.className = 'page';
+    if (i === 1 || i === TOTAL) d.setAttribute('data-density', 'hard');
+    var img = document.createElement('img');
+    img.alt = 'Halaman ' + i;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.src = 'https://aidil1803rh-wq.github.io/BUKUTAHUNAN/pages/p' + String(i).padStart(3, '0') + '.jpg';
+    d.appendChild(img);
+    book.appendChild(d);
+    pages.push(d);
+  }
+
+  var RATIO = 841.89 / 595.276;
+  var flip;
+
+  function size() {
+    var st = document.getElementById('stage');
+    var availW = st.clientWidth - 16, availH = st.clientHeight - 16;
+    var portrait = availW < 700;
+    var h = availH, w = h / RATIO;
+    var maxW = portrait ? availW : availW / 2;
+    if (w > maxW) { w = maxW; h = w * RATIO; }
+    return { w: Math.floor(w), h: Math.floor(h), portrait: portrait };
+  }
+
+  function init() {
+    var s = size();
+    flip = new St.PageFlip(book, {
+      width: s.w, height: s.h, size: 'fixed',
+      showCover: true, usePortrait: s.portrait,
+      maxShadowOpacity: 0.5, drawShadow: true, flippingTime: 700,
+      mobileScrollSupport: false, autoSize: false
+    });
+    flip.loadFromHTML(pages);
+    flip.on('flip', function(){ update(); jadwal(); });
+    flip.on('init', function(){ update(); document.getElementById('loading').style.display='none'; });
+    update();
+    document.getElementById('loading').style.display = 'none';
+  }
+
+  function update() {
+    var now = flip.getCurrentPageIndex();
+    for (var k = now - 2; k <= now + 5; k++) if (pages[k]) pages[k].querySelector('img').loading = 'eager';
+    var p = flip.getCurrentPageIndex() + 1;
+    var txt;
+    if (p === 1) txt = 'Cover depan';
+    else if (p >= TOTAL) txt = 'Cover belakang';
+    else {
+      var right = p % 2 === 0 ? p + 1 : p;
+      var left = right - 1;
+      if (flip.getOrientation && flip.getOrientation() === 'portrait') txt = p + ' / ' + TOTAL;
+      else txt = left + '–' + Math.min(right, TOTAL) + ' / ' + TOTAL;
+    }
+    document.getElementById('info').textContent = txt;
+    var geser = 0;
+    if (flip.getOrientation() !== 'portrait') {
+      var setengah = flip.getBoundsRect().pageWidth / 2;
+      if (p === 1) geser = -setengah;
+      else if (p >= TOTAL) geser = setengah;
+    }
+    book.style.transform = 'translateX(' + geser + 'px)';
+  }
+
+  function goPage(n) {
+    n = Math.max(1, Math.min(TOTAL, n));
+    flip.turnToPage(n - 1);
+  }
+
+  document.getElementById('next').onclick = function(){ flip.flipNext(); };
+  document.getElementById('prev').onclick = function(){ flip.flipPrev(); };
+  document.getElementById('first').onclick = function(){ flip.flip(0); };
+  document.getElementById('last').onclick = function(){ flip.flip(TOTAL - 1); };
+  document.getElementById('go').onclick = function(){
+    var v = parseInt(document.getElementById('goto').value, 10);
+    if (v) goPage(v);
+  };
+  document.getElementById('goto').addEventListener('keydown', function(e){ if (e.key === 'Enter') document.getElementById('go').click(); });
+  var playing = true, timer, idle;
+  var inDetik = document.getElementById('detik');
+  var btnPlay = document.getElementById('play');
+
+  function detik() {
+    var v = parseInt(inDetik.value, 10);
+    return v >= 2 ? Math.min(v, 120) : 5;
+  }
+  function maju() {
+    if (flip.getCurrentPageIndex() >= TOTAL - 1) flip.flip(0);
+    else flip.flipNext();
+    jadwal();
+  }
+  function jadwal() {
+    clearTimeout(timer);
+    if (playing) timer = setTimeout(maju, detik() * 1000);
+  }
+  function togglePlay() {
+    playing = !playing;
+    btnPlay.textContent = playing ? '⏸ Jeda' : '▶ Putar';
+    jadwal();
+  }
+  btnPlay.onclick = togglePlay;
+
+  var simpan = null;
+  try { simpan = localStorage.getItem('detikBalik'); } catch (e) {}
+  var dariAlamat = new URLSearchParams(location.search).get('detik');
+  inDetik.value = dariAlamat || simpan || 5;
+  inDetik.value = detik();
+  inDetik.addEventListener('change', function(){
+    inDetik.value = detik();
+    try { localStorage.setItem('detikBalik', inDetik.value); } catch (e) {}
+    jadwal();
+  });
+
+  function bangun() {
+    document.body.classList.remove('sepi');
+    clearTimeout(idle);
+    idle = setTimeout(function(){
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') return bangun();
+      document.body.classList.add('sepi');
+    }, 3000);
+  }
+  ['mousemove','pointerdown','keydown','input'].forEach(function(n){ document.addEventListener(n, bangun); });
+
+  function setPenuh(on) {
+    document.body.classList.toggle('penuh', on);
+    bangun();
+    window.dispatchEvent(new Event('resize'));
+  }
+  function layarPenuh() {
+    var on = !document.body.classList.contains('penuh');
+    var el = document.documentElement;
+    if (on && el.requestFullscreen) el.requestFullscreen().catch(function(){});
+    if (!on && document.fullscreenElement) document.exitFullscreen();
+    setPenuh(on);
+  }
+  document.getElementById('fs').onclick = layarPenuh;
+  document.getElementById('fs2').onclick = layarPenuh;
+  document.addEventListener('fullscreenchange', function(){ setPenuh(!!document.fullscreenElement); });
+
+  document.addEventListener('keydown', function(e){
+    if (e.target.tagName === 'INPUT') return;
+    if (e.key === 'ArrowRight') flip.flipNext();
+    if (e.key === 'ArrowLeft') flip.flipPrev();
+    if (e.key === 'f' || e.key === 'F') layarPenuh();
+    if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); togglePlay(); }
+  });
+
+  var lastMode = null, t;
+  window.addEventListener('resize', function(){
+    clearTimeout(t);
+    t = setTimeout(function(){
+      var cur = flip.getCurrentPageIndex();
+      flip.destroy();
+      book = document.getElementById('book');
+      if (!book) { var b = document.createElement('div'); b.id='book'; document.getElementById('stage').appendChild(b); book = b; }
+      pages.forEach(function(p){ book.appendChild(p); });
+      init();
+      flip.turnToPage(cur);
+    }, 300);
+  });
+
+  init();
+  jadwal();
+  bangun();
+})();
+</script>
+</body>
+</html>
